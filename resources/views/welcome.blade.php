@@ -8,6 +8,7 @@
 
     <!-- Add Bootstrap CSS link -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    @vite('resources/css/app.css')
 
     <!-- Include any additional stylesheets or scripts here -->
 </head>

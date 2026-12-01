@@ -161,7 +161,7 @@ class FilmController extends Controller
         $filmGenre = $request->get('genre');
         $filmCountry = $request->input('country');
         $filmDuration = $request->input('duration');
-        $filmUrl = $request->input('image-url');
+        $filmUrl = $request->input('url');
 
         if (!$this->isFilm($filmName)) {
             return view('welcome', ['error' => $this->error]);

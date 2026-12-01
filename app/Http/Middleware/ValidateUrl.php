@@ -16,7 +16,7 @@ class ValidateUrl
 
     public function handle(Request $request, Closure $next): Response
     {
-        $url = $request->input('image-url');
+        $url = $request->input('url');
 
         // in case url is wrong go to homepage
         if (!filter_var($url, FILTER_VALIDATE_URL)) {
