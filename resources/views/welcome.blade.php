@@ -14,6 +14,11 @@
 
 <body class="container">
 
+    <header>
+        <h1> Cabecera de la página </h1>
+        <img src={{ asset('img/image.png') }} style="width: 1300px; height: 200px;" alt="Header of the page">
+    </header>
+
     <h1 class="mt-4">Lista de Peliculas</h1>
     <ul>
         <li><a href=/filmout/oldFilms>Pelis antiguas</a></li>
@@ -24,27 +29,49 @@
         <li><a href=/filmout/countFilms>Contador de pelis</a></li>
     </ul>
 
-    <form>
+    <h1 class="mt-4">Añadir Peliculas</h1>
+
+    @if (!empty($error))
+        <h3 style="color:red"> {{ $error }}!</h3>
+    @endif
+
+    <form method="POST" action="{{ route('createFilm') }}">
+        {{ csrf_field() }}
+
         <label for="filmName">Nombre</label><br>
-        <input type="text" id="name" name="name"><br>
+        <input type="text" id="name" name="name" placeholder="Ice Age"><br>
 
-        <label for="fname">Año</label><br>
-        <input type="text" id="year" name="year"><br>
+        <label for="year">Año</label><br>
+        <input type="number" id="year" name="year" placeholder="2014"><br>
 
-        <label for="fgenre">Genero</label><br>
-        <input type="text" id="genre" name="genre"><br>
+        <label for="genre">Género</label><br>
+        <select name="genre">
+            <option value="">Selecciona un género</option>
+            <option value="Accion">Acción</option>
+            <option value="Comedia">Comedia</option>
+            <option value="Drama">Drama</option>
+            <option value="Ciencia Ficcion">Ciencia Ficción</option>
+        </select>
 
-        <label for="fcountry">Pais</label><br>
-        <input type="text" id="contry" name="country"><br>
+        <br> <br>
 
-        <label for="fduration">Duracion</label><br>
-        <input type="text" id="duration" name="duration"><br>
+        <label for="country">País</label><br>
+        <input type="text" id="contry" name="country" placeholder="España"><br>
+
+        <label for="duration">Duración</label><br>
+        <input type="number" id="duration" name="duration" placeholder="120"><br>
 
         <label for="image">Imagen URL</label><br>
-        <input type="text" id="image" name="image"><br>
+        <input type="text" id="url" name="url"><br>
 
-        <input type="submit">
+        <br>
+        <input type="submit" value="Enviar">
     </form>
+
+    <footer>
+        <h1> Footer de la página </h1>
+        <img src={{ asset('img/image.png') }} style="width: 1300px; height: 200px;" alt="Header of the page">
+    </footer>
     <!-- Add Bootstrap JS and Popper.js (required for Bootstrap) -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
