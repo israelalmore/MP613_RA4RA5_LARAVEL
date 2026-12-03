@@ -28,6 +28,38 @@ class FilmController extends Controller
      * List films older than input year
      * if year is not infomed 2000 year will be used as criteria
      */
+    public function listFilms($year = null, $genre = null)
+    {
+        $films_filtered = [];
+
+        $subtitle = 'Listado de todas las pelis';
+        $films = FilmController::readFilms();
+
+        //if year and genre are null
+        if (is_null($year) && is_null($genre))
+            return view('films.list', ["films" => $films, "title" => $this->title, "title2" => $this->title2, "subtitle" => $subtitle]);
+
+        //list based on year or genre informed
+        foreach ($films as $film) {
+            if ((!is_null($year) && is_null($genre)) && $film['year'] == $year) {
+                $title = "Listado de todas las pelis filtrado x año";
+                $films_filtered[] = $film;
+            } else if ((is_null($year) && !is_null($genre)) && strtolower($film['genre']) == strtolower($genre)) {
+                $title = "Listado de todas las pelis filtrado x categoria";
+                $films_filtered[] = $film;
+            } else if (!is_null($year) && !is_null($genre) && strtolower($film['genre']) == strtolower($genre) && $film['year'] == $year) {
+                $title = "Listado de todas las pelis filtrado x categoria y año";
+                $films_filtered[] = $film;
+            }
+        }
+        return view('films.list', ["films" => $films, "title" => $this->title, "title2" => $this->title2, "subtitle" => $subtitle]);
+    }
+
+
+    /**
+     * List films older than input year
+     * if year is not infomed 2000 year will be used as criteria
+     */
     public function listOldFilms($year = null)
     {
         $old_films = [];
@@ -146,15 +178,16 @@ class FilmController extends Controller
 
         foreach ($films as $film) {
             if (! is_null($filmName) && strtolower($film['name']) == strtolower($filmName)) {
-                return false;
+                return true;
             }
         }
 
-        return true;
+        return false;
     }
 
     public function createFilm(Request $request)
     {
+        $subtitle = 'Lista de todas las pelis';
 
         $filmName = $request->input('name');
         $filmYear = $request->input('year');
@@ -163,7 +196,7 @@ class FilmController extends Controller
         $filmDuration = $request->input('duration');
         $filmUrl = $request->input('url');
 
-        if (!$this->isFilm($filmName)) {
+        if ($this->isFilm($filmName)) {
             return view('welcome', ['error' => $this->error]);
         }
 
@@ -182,6 +215,6 @@ class FilmController extends Controller
 
         Storage::disk('public')->put('films.json', json_encode($films, JSON_PRETTY_PRINT));
 
-        return view('welcome');
+        return $this->listFilms();
     }
 }
