@@ -54,7 +54,7 @@
             <option value="Ciencia Ficcion">Ciencia Ficción</option>
         </select>
 
-        <br> <br>
+        <br>
 
         <label for="country">País</label><br>
         <input type="text" id="contry" name="country" placeholder="España"><br>

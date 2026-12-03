@@ -31,7 +31,6 @@ Route::middleware('year')->group(function () {
     });
 });
 
-//con middleware no funciona
 Route::middleware('url')->group(function () {
     Route::group(['prefix' => 'filmin'], function () {
         Route::post('createFilm/', [FilmController::class, 'createFilm'])->name('createFilm');
