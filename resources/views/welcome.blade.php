@@ -36,7 +36,7 @@
         <h3 style="color:red"> {{ $error }}!</h3>
     @endif
 
-    <form method="POST" action="{{ route('createFilm') }}">
+    <form method="POST" action="{{ route('film') }}">
         {{ csrf_field() }}
 
         <label for="filmName">Nombre</label><br>
