@@ -13,15 +13,15 @@
 <body>
 
     <header>
-        <h1> {{ $title }} </h1>
+        <h1>@yield('title', 'Movies')</h1>
         <img src={{ asset('img/image.png') }} style="width: 1300px; height: 200px;" alt="Header of the page">
     </header>
 
     @yield('content')
 
     <footer>
-        <h1> {{ $title2 }}</h1>
-        <img src={{ asset('img/image.png') }} style="width: 1300px; height: 200px; "alt="Footer of the page">
+        <h1>@yield('title2', 'Footer')</h1>
+        <img src={{ asset('img/image.png') }} style="width: 1300px; height: 200px; " alt="Footer of the page">
     </footer>
 
 </body>
