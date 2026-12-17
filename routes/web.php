@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\FilmController;
-use App\Http\Middleware\ValidateFilm;
 use Illuminate\Support\Facades\Route;
 
 /*
